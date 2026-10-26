@@ -231,7 +231,7 @@ describe("GoogleVertexPlugin", () => {
     ),
   )
 
-  it.effect("keeps OpenAI-compatible Vertex endpoint templates regional for eu", () =>
+  it.effect("expands OpenAI-compatible Vertex endpoint templates to the multi-region host for eu", () =>
     Effect.gen(function* () {
       const catalog = yield* Catalog.Service
       yield* catalog.transform((catalog) =>
@@ -250,7 +250,7 @@ describe("GoogleVertexPlugin", () => {
       expect(provider.api).toEqual({
         type: "aisdk",
         package: "@ai-sdk/openai-compatible",
-        url: "https://eu-aiplatform.googleapis.com/v1/projects/config-project/locations/eu",
+        url: "https://aiplatform.eu.rep.googleapis.com/v1/projects/config-project/locations/eu",
       })
     }),
   )
