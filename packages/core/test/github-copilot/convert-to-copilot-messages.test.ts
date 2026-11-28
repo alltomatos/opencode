@@ -477,7 +477,7 @@ describe("reasoning (copilot-specific)", () => {
   })
 
   test("should replay interleaved reasoning as concatenated text with the latest reasoning_opaque", () => {
-    const result = convertToOpenAICompatibleChatMessages([
+    const result = convertToCopilotMessages([
       {
         role: "assistant",
         content: [
