@@ -2034,6 +2034,9 @@ const layer = Layer.effect(
 
         if (baseURL !== undefined) options["baseURL"] = baseURL
         if (options["apiKey"] === undefined && provider.key) options["apiKey"] = provider.key
+        // Gemini (thinking before large tool calls) and DeepSeek (queueing) can send no headers for minutes.
+        if (options["headerTimeout"] === undefined && /^(gemini|deepseek)/.test(model.family ?? ""))
+          options["headerTimeout"] = 600_000
         if (model.headers)
           options["headers"] = {
             ...options["headers"],
